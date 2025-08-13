@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+.product_detail_page {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(56, 56, 56, 1) 53%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
