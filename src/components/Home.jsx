@@ -55,6 +55,7 @@ const Home = () => {
               <Link
                 key={index}
                 to={`/details/${elem.id}`}
+                replace={!!category}
                 className="h-80 w-60 m-3 bg-zinc-800 rounded-2xl overflow-hidden shadow-2xl relative group "
               >
                 <div className="image-div w-full h-full overflow-hidden">
@@ -86,48 +87,3 @@ const Home = () => {
 };
 
 export default Home;
-
-/* 
-  const [productsData] = useContext(productContext);
-  const [products, setproducts] = useState([]);
-
-  const { search } = useLocation();
-  console.log("URL searched!", search);
-
-  //home ke liye phle se null set kar diya
-  let category = null;
-  if (search && search.includes("=")) {
-    const categoryParam = search.split("=")[1];
-    if (
-      categoryParam &&
-      categoryParam !== "undefined" &&
-      categoryParam !== ""
-    ) {
-      category = decodeURIComponent(categoryParam);
-    }
-  }
-
-  console.log("Extracted Category", category);
-
-  useEffect(() => {
-    if (productsData && productsData.length > 0) {
-      let filteredProducts;
-
-      if (category) {
-        //specific category ke Products filter
-        filteredProducts = productsData.filter(
-          (product) => product.category.toLowerCase() === category.toLowerCase()
-        );
-        console.log(
-          `filtered Products for Category ${category}`,
-          filteredProducts
-        );
-      } else {
-        //sare products ko dikhane hai
-        filteredProducts = productsData;
-        console.log("Showing all Product", filteredProducts);
-      }
-      setproducts(filteredProducts);
-    }
-  }, [productsData, category]);
-*/

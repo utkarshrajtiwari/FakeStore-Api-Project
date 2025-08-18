@@ -8,10 +8,25 @@ const Context = (props) => {
 
   const getproducts = async () => {
     try {
-      const { data } = await axios("/products");
-      setproducts(data);
+      // Check if we have products in localStorage first
+      const storedProducts = localStorage.getItem("products");
+
+      if (storedProducts) {
+        // If we have stored products, use them (this includes any modifications)
+        setproducts(JSON.parse(storedProducts));
+      } else {
+        // First time: fetch from API and store
+        const { data } = await axios("/products");
+        setproducts(data);
+        localStorage.setItem("products", JSON.stringify(data));
+      }
     } catch (error) {
-      console.log(error);
+      console.log("Error fetching products:", error);
+      // If API fails, still check localStorage
+      const storedProducts = localStorage.getItem("products");
+      if (storedProducts) {
+        setproducts(JSON.parse(storedProducts));
+      }
     }
   };
 
@@ -27,3 +42,36 @@ const Context = (props) => {
 };
 
 export default Context;
+
+/* 
+  const [products, setproducts] = useState([]);
+
+  const getproducts = async () => {
+    try {
+      // Check if we have products in localStorage first
+      const storedProducts = localStorage.getItem("products");
+
+      if (storedProducts) {
+        // If we have stored products, use them (this includes any modifications)
+        setproducts(JSON.parse(storedProducts));
+      } else {
+        // First time: fetch from API and store
+        const { data } = await axios("/products");
+        setproducts(data);
+        localStorage.setItem("products", JSON.stringify(data));
+      }
+    } catch (error) {
+      console.log("Error fetching products:", error);
+      // If API fails, still check localStorage
+      const storedProducts = localStorage.getItem("products");
+      if (storedProducts) {
+        setproducts(JSON.parse(storedProducts));
+      }
+    }
+  };
+
+  useEffect(() => {
+    getproducts();
+  }, []);
+
+*/
